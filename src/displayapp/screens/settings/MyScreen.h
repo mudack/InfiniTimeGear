@@ -9,7 +9,7 @@ namespace Pinetime {
 
       class MyScreen : public Screen {
       public:
-        explicit MyScreen(uint32_t key);
+        explicit MyScreen();
         ~MyScreen() override;
 
       private:

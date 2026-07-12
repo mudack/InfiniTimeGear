@@ -40,6 +40,7 @@
 
 #include "displayapp/screens/settings/QuickSettings.h"
 #include "displayapp/screens/settings/Settings.h"
+#include "displayapp/screens/settings/MyScreen.h"
 #include "displayapp/screens/settings/SettingWatchFace.h"
 #include "displayapp/screens/settings/SettingTimeFormat.h"
 #include "displayapp/screens/settings/SettingWeatherFormat.h"
@@ -553,7 +554,7 @@ void DisplayApp::LoadScreen(Apps app, DisplayApp::FullRefreshDirections directio
       currentScreen = std::make_unique<Screens::Error>(bootError);
       break;
     case Apps::MyScreen:
-      currentScreen = std::make_unique<Screens::MyScreen>(666666);
+      currentScreen = std::make_unique<Screens::MyScreen>();
       break;
     case Apps::FirmwareValidation:
       currentScreen = std::make_unique<Screens::FirmwareValidation>(validator);
