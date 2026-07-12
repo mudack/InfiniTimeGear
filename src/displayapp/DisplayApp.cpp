@@ -60,6 +60,7 @@
 
 #include <algorithm>
 #include <limits>
+#include <memory>
 
 using namespace Pinetime::Applications;
 using namespace Pinetime::Applications::Display;
@@ -551,7 +552,9 @@ void DisplayApp::LoadScreen(Apps app, DisplayApp::FullRefreshDirections directio
     case Apps::Error:
       currentScreen = std::make_unique<Screens::Error>(bootError);
       break;
-
+    case Apps::MyScreen:
+      currentScreen = std::make_unique<Screens::MyScreen>(666666);
+      break;
     case Apps::FirmwareValidation:
       currentScreen = std::make_unique<Screens::FirmwareValidation>(validator);
       break;
