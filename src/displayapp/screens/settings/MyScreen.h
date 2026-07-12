@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Screen.h"
+#include "../Screen.h"
 #include <lvgl/lvgl.h>
 
 namespace Pinetime {
