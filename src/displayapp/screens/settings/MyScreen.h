@@ -13,7 +13,9 @@ namespace Pinetime {
         ~MyScreen() override;
 
       private:
-        lv_obj_t* passkeyLabel;
+        lv_obj_t* titleLabel;
+        lv_obj_t* workTable;
+        lv_obj_t* weekTotalLabel;
       };
     }
   }
