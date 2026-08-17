@@ -463,6 +463,7 @@ list(APPEND SOURCE_FILES
         components/ble/NavigationService.cpp
         components/ble/BatteryInformationService.cpp
         components/ble/FSService.cpp
+        components/ble/WorklogService.cpp
         components/ble/ImmediateAlertService.cpp
         components/ble/ServiceDiscovery.cpp
         components/ble/HeartRateService.cpp
@@ -474,6 +475,7 @@ list(APPEND SOURCE_FILES
         components/stopwatch/StopWatchController.cpp
         components/alarm/AlarmController.cpp
         components/fs/FS.cpp
+        components/worklog/WorklogController.cpp
         drivers/Cst816s.cpp
         FreeRTOS/port.c
         FreeRTOS/port_cmsis_systick.c
@@ -533,6 +535,7 @@ list(APPEND RECOVERY_SOURCE_FILES
         components/ble/SimpleWeatherService.cpp
         components/ble/BatteryInformationService.cpp
         components/ble/FSService.cpp
+        components/ble/WorklogService.cpp
         components/ble/ImmediateAlertService.cpp
         components/ble/ServiceDiscovery.cpp
         components/ble/NavigationService.cpp
@@ -543,6 +546,7 @@ list(APPEND RECOVERY_SOURCE_FILES
         components/timer/Timer.cpp
         components/stopwatch/StopWatchController.cpp
         components/alarm/AlarmController.cpp
+        components/worklog/WorklogController.cpp
         drivers/Cst816s.cpp
         FreeRTOS/port.c
         FreeRTOS/port_cmsis_systick.c
@@ -1144,4 +1148,3 @@ endif()
 if(BUILD_RESOURCES)
   add_subdirectory(resources)
 endif()
-

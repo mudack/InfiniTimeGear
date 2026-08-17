@@ -48,6 +48,7 @@ namespace Pinetime {
     class Battery;
     class TouchHandler;
     class ButtonHandler;
+    class WorklogController;
   }
 
   namespace System {
@@ -74,7 +75,8 @@ namespace Pinetime {
                  Pinetime::Applications::HeartRateTask& heartRateApp,
                  Pinetime::Controllers::FS& fs,
                  Pinetime::Controllers::TouchHandler& touchHandler,
-                 Pinetime::Controllers::ButtonHandler& buttonHandler);
+                 Pinetime::Controllers::ButtonHandler& buttonHandler,
+                 Pinetime::Controllers::WorklogController& worklogController);
 
       void Start();
       void PushMessage(Messages msg);
@@ -126,6 +128,7 @@ namespace Pinetime {
       Pinetime::Controllers::FS& fs;
       Pinetime::Controllers::TouchHandler& touchHandler;
       Pinetime::Controllers::ButtonHandler& buttonHandler;
+      Pinetime::Controllers::WorklogController& worklogController;
       Pinetime::Controllers::NimbleController nimbleController;
 
       static void Process(void* instance);

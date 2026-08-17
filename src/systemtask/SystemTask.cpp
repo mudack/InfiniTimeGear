@@ -5,6 +5,7 @@
 #include "BootloaderVersion.h"
 #include "components/battery/BatteryController.h"
 #include "components/ble/BleController.h"
+#include "components/worklog/WorklogController.h"
 #include "displayapp/TouchEvents.h"
 #include "drivers/Cst816s.h"
 #include "drivers/St7789.h"
@@ -52,7 +53,8 @@ SystemTask::SystemTask(Drivers::SpiMaster& spi,
                        Pinetime::Applications::HeartRateTask& heartRateApp,
                        Pinetime::Controllers::FS& fs,
                        Pinetime::Controllers::TouchHandler& touchHandler,
-                       Pinetime::Controllers::ButtonHandler& buttonHandler)
+                       Pinetime::Controllers::ButtonHandler& buttonHandler,
+                       Pinetime::Controllers::WorklogController& worklogController)
   : spi {spi},
     spiNorFlash {spiNorFlash},
     twiMaster {twiMaster},
@@ -74,6 +76,7 @@ SystemTask::SystemTask(Drivers::SpiMaster& spi,
     fs {fs},
     touchHandler {touchHandler},
     buttonHandler {buttonHandler},
+    worklogController {worklogController},
     nimbleController(*this,
                      bleController,
                      dateTimeController,
@@ -82,7 +85,8 @@ SystemTask::SystemTask(Drivers::SpiMaster& spi,
                      spiNorFlash,
                      heartRateController,
                      motionController,
-                     fs) {
+                     fs,
+                     worklogController) {
 }
 
 void SystemTask::Start() {
@@ -113,6 +117,7 @@ void SystemTask::Work() {
   spiNorFlash.Wakeup();
 
   fs.Init();
+  worklogController.Load();
 
   nimbleController.Init();
 
@@ -372,6 +377,9 @@ void SystemTask::Work() {
           } else {
             nimbleController.DisableRadio();
           }
+          break;
+        case Messages::WorklogUpdated:
+          displayApp.PushMessage(Pinetime::Applications::Display::Messages::WorklogUpdated);
           break;
         default:
           break;
