@@ -2,6 +2,12 @@
 
 #include <libraries/log/nrf_log.h>
 
+// NRF_LOG supports fewer formatting arguments than some LittleFS debug calls
+// use. Disable LittleFS debug logging; errors and warnings remain enabled.
+#ifndef LFS_NO_DEBUG
+#define LFS_NO_DEBUG
+#endif
+
 #ifndef LFS_TRACE
 #ifdef LFS_YES_TRACE
 #define LFS_TRACE_(fmt, ...) \
